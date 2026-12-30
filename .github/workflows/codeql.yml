@@ -50,6 +50,12 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
+    # The self-hosted runner has no Node.js, which CodeQL needs to extract TypeScript.
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v3
